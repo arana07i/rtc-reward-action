@@ -1,0 +1,37 @@
+# .github/workflows/rtc-reward.yml
+# ─────────────────────────────────────────────────────────────────────────────
+# Drop this file into ANY open source repo to automatically reward contributors
+# with RTC tokens when their PR is merged.
+#
+# Setup:
+#   1. Add RTC_ADMIN_KEY to your repo's GitHub Secrets
+#   2. Set your node-url and wallet-from below
+#   3. Contributors add "RTC Wallet: <wallet-name>" in their PR body
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: RTC Contributor Reward
+
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  reward:
+    name: Award RTC on Merge
+    # Only runs when the PR was actually merged (not just closed)
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write        # needed to post the PR comment
+      pull-requests: write
+
+    steps:
+      - name: Award RTC to contributor
+        uses: Scottcjn/rtc-reward-action@v1
+        with:
+          node-url: https://50.28.86.131
+          amount: 5                          # RTC to award per merged PR
+          wallet-from: project-fund          # Your project's funding wallet
+          admin-key: ${{ secrets.RTC_ADMIN_KEY }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          dry-run: false                     # Set to true to test without sending

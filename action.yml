@@ -1,0 +1,52 @@
+name: 'RTC Reward Action'
+description: 'Automatically award RTC tokens to contributors when their PR is merged. Turn any GitHub repo into a bounty platform.'
+author: 'Scottcjn'
+
+branding:
+  icon: 'gift'
+  color: 'yellow'
+
+inputs:
+  node-url:
+    description: 'URL of the RTC node to send transactions (e.g. https://50.28.86.131)'
+    required: true
+
+  amount:
+    description: 'Amount of RTC to award per merged PR'
+    required: true
+    default: '5'
+
+  wallet-from:
+    description: 'Name of the funding wallet to send RTC from'
+    required: true
+
+  admin-key:
+    description: 'Admin key / secret for the RTC node (store as a GitHub Secret)'
+    required: true
+
+  dry-run:
+    description: 'If true, simulates the reward without sending real RTC. Useful for testing.'
+    required: false
+    default: 'false'
+
+  github-token:
+    description: 'GitHub token used to post PR comments. Defaults to the auto-provided GITHUB_TOKEN.'
+    required: true
+    default: '${{ github.token }}'
+
+outputs:
+  wallet-to:
+    description: 'The recipient wallet that received the RTC reward'
+
+  amount:
+    description: 'The amount of RTC that was (or would be) sent'
+
+  txid:
+    description: 'Transaction ID returned by the RTC node'
+
+  dry-run:
+    description: 'Whether this was a dry run (true/false)'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
